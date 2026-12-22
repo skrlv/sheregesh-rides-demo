@@ -321,3 +321,4 @@ dialog::backdrop{background:rgb(7 17 25 / .5);backdrop-filter:blur(6px)}
 @media(max-width:825px){.brand small{font-size:8px;letter-spacing:.01em}}
 @media(max-width:365px){.brand small{font-size:7px}}
 html:has(:focus-visible){scroll-behavior:auto}
+@media(min-width:701px) and (max-height:865px){.drawer{padding-block:20px}.drawer h2{margin:14px 0 18px;font-size:44px}.dates{margin-block:16px}.notice{margin:15px 0}.pair{margin-bottom:14px}}
