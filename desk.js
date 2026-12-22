@@ -144,7 +144,7 @@
       field.setCustomValidity('');
     }
     if (fresh) {
-      total.value = order.total || '';
+      total.value = order.total || order.estimate || '';
       deposit.value = order.deposit || '';
       deadline.max = order.date + 'T' + order.time;
       deadline.value = order.deadline || (localTime(2) < deadline.max ? localTime(2) : deadline.max);

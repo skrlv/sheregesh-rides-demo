@@ -84,11 +84,20 @@
   }
   field.date.onchange=syncDate;
   const qty={guests:2,machines:1};
+  const rates=[11000,15000,null];
+  const groupPrice=()=>rates[field.route.value] ? rates[field.route.value]*qty.machines : null;
+  field.route.onchange=countUI;
   function countUI(){
+    const minMachines=Math.ceil(qty.guests/2);
+    qty.machines=Math.max(minMachines,Math.min(qty.guests,qty.machines));
+    const amount=groupPrice();
+    $('#estimate').textContent=amount
+      ? 'За группу ≈ '+money(amount)+' · '+qty.machines+' × '+money(rates[field.route.value])
+      : 'Выезд и цена по запросу';
     for(const group of all('.counts [data-for]')){
       const prop=group.dataset.for, buttons=group.querySelectorAll('button');
       group.querySelector('output').textContent=qty[prop];
-      buttons[0].disabled=qty[prop]===1;
+      buttons[0].disabled=qty[prop]===(prop==='machines'?minMachines:1);
       buttons[1].disabled=prop==='machines' ? qty.machines>=qty.guests : qty.guests>=99;
     }
   }
@@ -96,7 +105,6 @@
     const prop=group.dataset.for;
     group.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
       qty[prop]+=i?1:-1;
-      qty.machines=Math.min(qty.guests,qty.machines);
       countUI();
     });
   }
@@ -125,7 +133,7 @@
     if(field.date.value+'T'+field.time.value<=localNow().toISOString().slice(0,16)){calendar();field.time.focus();return}
     const old=window.readOrders();
     const [name,contact]=field.guest.value.split(' · ');
-    const order={id:'G-'+String(old.length+1).padStart(3,'0'),route:+field.route.value,date:field.date.value,time:field.time.value,...qty,name,contact:contact+' · Демо',status:'new'};
+    const order={id:'G-'+String(old.length+1).padStart(3,'0'),route:+field.route.value,date:field.date.value,time:field.time.value,...qty,estimate:groupPrice(),name,contact:contact+' · Демо',status:'new'};
     window.saveOrders([order,...old]);
     guestTicket(order.id);
   };
@@ -142,6 +150,8 @@
     $('#bookTitle').textContent=order.status==='new'?'Заявка создана':'Ваша поездка';
     $('.ticket').textContent=order.id+' · '+tripStatus[order.status];
     $('.stamp').textContent=field.route.options[order.route].textContent+'\n'+dateFormat.format(new Date(order.date))+' в '+order.time+'\n'+plural(order.guests,'гость','гостя','гостей')+' · '+plural(order.machines,'снегоход','снегохода','снегоходов');
+    if(order.status==='new' && 'estimate' in order)
+      $('.stamp').textContent+='\n'+(order.estimate?'За группу ≈ '+money(order.estimate):'Цена по запросу');
     const ans=$('.answer');
     ans.hidden=order.status==='new';
     ans.textContent='';
