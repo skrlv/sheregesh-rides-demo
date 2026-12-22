@@ -1,0 +1,179 @@
+#desk {
+  --ds-ink: #101c27;
+  --ds-orange: #ff561f;
+  --ds-muted: #546573;
+  --ds-line: #dce2e6;
+  position: fixed;
+  inset: 0;
+  width: min(890px, calc(100% - 40px));
+  max-width: none;
+  height: fit-content;
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  color: var(--ds-ink);
+  background: #fcfdfe;
+  color-scheme: light;
+  box-shadow: 0 20px 100px #07121c42;
+  font: 400 15px/1.4 Onest, sans-serif;
+  letter-spacing: -.02em;
+  text-align: left;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+#desk::backdrop {
+  background: #06101999;
+  backdrop-filter: blur(8px);
+}
+#desk[open] {display: flex; flex-direction: column;}
+@media (prefers-reduced-motion: no-preference) {
+  #desk[open] {transition: transform .32s cubic-bezier(.23,1,.32,1), opacity .2s ease-out;}
+  #desk[open]::backdrop {transition: opacity .2s ease-out;}
+  @starting-style {
+    #desk[open] {opacity: 0; transform: translateY(16px) scale(.986);}
+    #desk[open]::backdrop {opacity: 0;}
+  }
+}
+#desk:not([open]), #desk [hidden] {display: none !important;}
+#desk * {box-sizing: border-box; min-width: 0;}
+#desk :is(button, input, select) {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+}
+#desk button, #desk select {cursor: pointer;}
+#desk button {transition: background .18s ease, transform .18s ease;}
+#desk button:active {transform: scale(.98);}
+#desk :focus-visible {outline: 2px solid #b3370b; outline-offset: 1px;}
+#desk :is(h2,h3,p) {margin: 0; color: inherit; font: inherit; text-transform: none; letter-spacing: inherit;}
+#desk :is(h3,p,strong,span) {overflow-wrap: anywhere;}
+#desk .ds-top, #desk .ds-line, #desk .ds-person, #desk .ds-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#desk .ds-top {padding: 22px 30px; border-bottom: 1px solid var(--ds-line); flex: none;}
+#desk .ds-top > div {margin-right: auto;}
+#desk .ds-demo, #desk .ds-id {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ds-muted);
+}
+#desk h2 {font-size: 38px; font-weight: 650; letter-spacing: -.055em; line-height: 1.1; outline: none;}
+#desk h2 span {color: #778793; font-weight: 450; font-size: .7em;}
+#desk svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#desk .ds-icon {display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: #ecf0f3;}
+#desk .ds-close {background: var(--ds-ink); color: white;}
+#desk .ds-main {display: grid; grid-template-columns: 30% 1fr; min-height: 0;}
+#desk .ds-empty {padding: 64px 30px 84px; text-align: center; overflow-y: auto;}
+#desk .ds-empty strong {font-size: 26px; letter-spacing: -.04em;}
+#desk .ds-empty p {color: var(--ds-muted); max-width: 330px; margin: 8px auto;}
+#desk .ds-list, #desk .ds-details {overflow-y: auto; overscroll-behavior: contain;}
+#desk .ds-list {position: relative; border-right: 1px solid var(--ds-line); background: #f4f7f9; max-height: calc(100dvh - 145px);}
+#desk .ds-list button {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  text-align: left;
+  padding: 19px 24px 19px 30px;
+  border-bottom: 1px solid var(--ds-line);
+  border-radius: 0;
+  outline-offset: -3px;
+}
+#desk .ds-list button[aria-pressed=true] {background: white; box-shadow: inset 4px 0 var(--ds-orange);}
+#desk .ds-list strong {font-weight: 620; font-size: 18px;}
+#desk .ds-list span {color: var(--ds-muted); font-size: 14px;}
+#desk [data-status] {display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 550;}
+#desk [data-status]::before {content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ds-orange);}
+#desk [data-status=pending]::before {background: #eea512;}
+#desk [data-status=confirmed]::before {background: #148254;}
+#desk [data-status=rejected]::before {background: #8b969e;}
+#desk .ds-switch {display: none;}
+#desk .ds-details {padding: 26px 32px 24px;}
+#desk .ds-line {justify-content: space-between;}
+#desk h3 {font-size: clamp(26px, 4vw, 36px); font-weight: 635; letter-spacing: -.05em; line-height: 1.08; margin: 12px 0 6px;}
+#desk .ds-trip {color: var(--ds-muted); text-wrap: pretty;}
+#desk .ds-person {margin: 17px 0 22px; flex-wrap: wrap; gap: 2px 12px; font-size: 17px;}
+#desk .ds-person span {color: var(--ds-muted);}
+#desk .ds-form {margin: 0; padding-top: 19px; border-top: 1px solid var(--ds-line);}
+#desk .ds-fields {display: grid; grid-template-columns: 1fr 1fr; gap: 14px;}
+#desk .ds-fields label {display: block; font-size: 13px; font-weight: 550; color: var(--ds-muted);}
+#desk .ds-due {grid-column: 1 / -1; position: relative;}
+#desk .ds-due span {position: absolute; bottom: 0; left: 13px; line-height: 46px; font-size: 16px; font-weight: 500; color: var(--ds-ink); pointer-events: none;}
+#desk .ds-due input:focus + span {display: none;}
+#desk .ds-due input:not(:focus) {color: transparent;}
+#desk .ds-fields input, #desk .ds-switch {
+  padding: 0 12px;
+  height: 46px;
+  width: 100%;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1px solid #bbc7d0;
+  color: var(--ds-ink);
+  background-color: white;
+  font-size: 16px;
+  font-weight: 500;
+}
+#desk .ds-fields input::placeholder {color: #72818d;}
+#desk .ds-actions {margin: 18px 0; flex-wrap: wrap; gap: 8px;}
+#desk .ds-action {border-radius: 12px; padding: 12px 16px; min-height: 46px; font-size: 14px; font-weight: 600; background: #edf1f3;}
+#desk .ds-primary {background: var(--ds-orange); flex: 1; white-space: nowrap;}
+#desk .ds-summary {font-weight: 550; text-wrap: pretty;}
+#desk .ds-reply {border-top: 1px solid var(--ds-line); padding-top: 8px;}
+#desk .ds-copy {display: flex; align-items: center; gap: 6px; min-height: 42px; font-size: 14px; font-weight: 600;}
+#desk .ds-copy svg {width: 17px; height: 17px;}
+#desk .ds-reply p {font-size: 14px; line-height: 1.45; color: #40505d; user-select: text; -webkit-user-select: text;}
+#desk .ds-note {font-size: 12px; color: var(--ds-muted); margin-top: 18px;}
+@media (hover: hover) {
+  #desk :is(.ds-action, .ds-icon):hover {background: #dbe3e9;}
+  #desk .ds-close:hover {background: #32485b;}
+  #desk .ds-primary:hover {background: #ff743f;}
+  #desk .ds-copy:hover {color: #b4380d;}
+  #desk .ds-list button:hover {background: #fbfcfe;}
+}
+@media (max-width: 720px) {
+  #desk {width: calc(100% - 16px); max-height: calc(100dvh - 16px); border-radius: 18px;}
+  #desk .ds-top {padding: 16px 18px; gap: 6px;}
+  #desk .ds-demo {font-size: 10px; letter-spacing: .04em;}
+  #desk h2 {font-size: 30px;}
+  #desk .ds-main {grid-template-columns: 100%;}
+  #desk .ds-list {display: none;}
+  #desk .ds-switch {display: block; margin: 0 0 16px; height: 42px;}
+  #desk .ds-details {padding: 18px;}
+  #desk .ds-trip {font-size: 14px; text-wrap: balance;}
+  #desk .ds-person {font-size: 16px; margin: 12px 0 16px;}
+  #desk .ds-form {padding-top: 14px;}
+  #desk .ds-fields {gap: 10px;}
+  #desk .ds-fields label {font-size: 12px;}
+  #desk .ds-action {padding: 11px; font-size: 13px;}
+  #desk .ds-actions {margin: 14px 0;}
+  #desk .ds-primary:not([hidden]) ~ .ds-reset {flex-basis: 100%; background: transparent;}
+  #desk .ds-note {margin-top: 12px;}
+}
+@media (max-width: 365px) {
+  #desk .ds-top, #desk .ds-details {padding: 12px;}
+  #desk .ds-action {padding: 10px 7px; font-size: 12px;}
+  #desk .ds-demo {font-size: 9px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  #desk button {transition: none;}
+  #desk button:active {transform: none;}
+}
